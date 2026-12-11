@@ -1,0 +1,16 @@
+# QNX SDP 8.0 IFS Buildfile (x86_64 / aarch64le QEMU Target)
+[virtual=x86_64,bios] boot = {
+    startup-x86 -v
+    PATH=/proc/boot:/bin:/usr/bin LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib procnto-smp-instr -v
+}
+
+[+script] startup-script = {
+    display_msg "Booting QNX Neutrino 8.0 Safety Image..."
+    devc-ser8250 -e -b115200 0x3f8,4
+    [uid=0 perms=0777] /proc/boot/autonomous_brake
+}
+
+[type=link] /bin/sh=/proc/boot/ksh
+libc.so
+[data=c]
+/proc/boot/autonomous_brake=autonomous_brake
